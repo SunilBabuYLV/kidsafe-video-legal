@@ -3,12 +3,12 @@
 Keeps 1 to 10 minute videos that can play inside the app, and drops songs, live streams and ones already used.
 --lessons is for music lessons (Carnatic, Hindustani, instruments): titles may say music or sing,
 but songs, rhymes and film music are still dropped. --dance also lets dance through, for children's classical and folk dance.
-Rhyme channels such as CoComelon and Infobells are never listed."""
+Rhyme channels such as CoComelon are never listed."""
 import concurrent.futures as cf, json, re, subprocess, sys, urllib.parse
 
 SONG = re.compile(r"\b(songs?|rhymes?|music|lullab\w*|sing|dance|karaoke|dj|remix|patalu|paatalu|geyalu)\b|పాట|గేయ|పద్య", re.I)
 LESSON_SONG = re.compile(r"\b(songs?|rhymes?|lullab\w*|dance|karaoke|dj|remix|movie|film|bollywood|tollywood|patalu|paatalu|geyalu)\b|పాట|గేయ|పద్య", re.I)
-RHYME_CHANNEL = re.compile(r"infobells|coco\s?melon|chu\s?chu|little baby bum|pinkfong|super simple|loo\s?loo|bounce patrol|rhymes?|kids songs?|lullab", re.I)
+RHYME_CHANNEL = re.compile(r"coco\s?melon|chu\s?chu|little baby bum|pinkfong|super simple|loo\s?loo|bounce patrol|rhymes?|kids songs?|lullab", re.I)
 BAD = re.compile(r"horror|ghost|deyyam|scary|witch|kill|murder|blood|gun\b|love story|atha|kodalu|wife|husband|దెయ్య|అత్త|కోడలు|భార్య|మంత్రగత్తె", re.I)
 
 
