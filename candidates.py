@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Lists YouTube candidates for the daily list: candidates.py [--used videos.json] [--lessons] "query" ["query" ...]
+"""Lists YouTube candidates for the daily list: candidates.py [--used videos.json] [--lessons | --dance] "query" ["query" ...]
 Keeps 1 to 10 minute videos that can play inside the app, and drops songs, live streams and ones already used.
 --lessons is for music lessons (Carnatic, Hindustani, instruments): titles may say music or sing,
-but songs, rhymes and film music are still dropped."""
+but songs, rhymes and film music are still dropped. --dance also lets dance through, for children's classical and folk dance.
+Rhyme channels such as CoComelon and Infobells are never listed."""
 import concurrent.futures as cf, json, re, subprocess, sys, urllib.parse
 
 SONG = re.compile(r"\b(songs?|rhymes?|music|lullab\w*|sing|dance|karaoke|dj|remix|patalu|paatalu|geyalu)\b|పాట|గేయ|పద్య", re.I)
 LESSON_SONG = re.compile(r"\b(songs?|rhymes?|lullab\w*|dance|karaoke|dj|remix|movie|film|bollywood|tollywood|patalu|paatalu|geyalu)\b|పాట|గేయ|పద్య", re.I)
+RHYME_CHANNEL = re.compile(r"infobells|coco\s?melon|chu\s?chu|little baby bum|pinkfong|super simple|loo\s?loo|bounce patrol|rhymes?|kids songs?|lullab", re.I)
 BAD = re.compile(r"horror|ghost|deyyam|scary|witch|kill|murder|blood|gun\b|love story|atha|kodalu|wife|husband|దెయ్య|అత్త|కోడలు|భార్య|మంత్రగత్తె", re.I)
 
 
@@ -61,11 +63,13 @@ def main():
     song = SONG
     if args[:1] == ["--lessons"]:
         song, args = LESSON_SONG, args[1:]
+    elif args[:1] == ["--dance"]:
+        song, args = re.compile(LESSON_SONG.pattern.replace("|dance|", "|"), re.I), args[1:]
     seen = {}
     with cf.ThreadPoolExecutor(4) as ex:
         for rows in ex.map(search, args):
             for v in rows:
-                if 60 <= v["secs"] <= 600 and v["id"] not in used and not song.search(v["title"]) and not BAD.search(v["title"]):
+                if 60 <= v["secs"] <= 600 and v["id"] not in used and not song.search(v["title"]) and not BAD.search(v["title"]) and not RHYME_CHANNEL.search(v["channel"]):
                     seen.setdefault(v["id"], v)
         rows = list(seen.values())
         ok = list(ex.map(plays_in_app, rows))

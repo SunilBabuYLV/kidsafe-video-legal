@@ -4,11 +4,11 @@
     {"id": "jKi2SvWOCXc", "title": "The Bear and the Bee", "date": "2026-12-24", "group": "story"},
     {"id": "98C5JWhx8gY", "title": "Everyday Telugu words", "date": "2026-12-24", "group": "talk"},
     {"id": "CpXlvLOyBVI", "title": "The Big Silly Crocodile", "date": "2026-12-24", "group": "story"},
-    {"id": "gHizxaBndXY", "title": "Unity is Strength (Telugu story)", "date": "2026-12-24", "group": "story"},
     {"id": "w_DeCAV4u_8", "title": "I want: speaking in sentences", "date": "2026-12-24", "group": "talk"},
     {"id": "LbeQKXQ7IA0", "title": "Fox and Monkey (Telugu story)", "date": "2026-12-24", "group": "story"},
     {"id": "5GOFwmqQ7oU", "title": "Draw a baby chick", "date": "2026-12-24", "group": "draw"},
     {"id": "6CsswgYJekU", "title": "Animal names in Telugu", "date": "2026-12-24", "group": "learn"},
     {"id": "J7dITCQDK3c", "title": "Monster, Be Good!", "date": "2026-12-24", "group": "story"}
-  ]
+  ],
+  "removed": ["gHizxaBndXY"]
 }
